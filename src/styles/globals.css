@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ──────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-size: clamp(14px, 1.5vw, 18px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #111111;
+    color: #D4AF37;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  canvas {
+    display: block;
+  }
+}
+
+/* ─── Typography ──────────────────────────────────────────────── */
+@layer components {
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .font-body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.06em;
+  }
+
+  /* Gold text glow – used on the Amazonia wordmark */
+  .text-gold-glow {
+    color: #D4AF37;
+    text-shadow:
+      0 0 20px rgba(212, 175, 55, 0.6),
+      0 0 40px rgba(212, 175, 55, 0.3),
+      0 0 80px rgba(212, 175, 55, 0.15);
+  }
+
+  .text-gold-subtle {
+    color: #D4AF37;
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+  }
+}
+
+/* ─── Utility Animations ──────────────────────────────────────── */
+@layer utilities {
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 4s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(212,175,55,0.4))
+            drop-shadow(0 0 20px rgba(212,175,55,0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(212,175,55,0.8))
+            drop-shadow(0 0 40px rgba(212,175,55,0.4))
+            drop-shadow(0 0 80px rgba(212,175,55,0.2));
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.85; }
+  50%       { opacity: 1; }
+}
+
+/* ─── WebGL Canvas Full Coverage ─────────────────────────────── */
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Overlay layer above WebGL ──────────────────────────────── */
+.overlay-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ─── Vignette overlay ───────────────────────────────────────── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(14, 27, 16, 0.35) 70%,
+    rgba(17, 17, 17, 0.75) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ─── Bottom atmospheric fade ────────────────────────────────── */
+.bottom-fade {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 25vh;
+  background: linear-gradient(to top, rgba(17,17,17,0.8), transparent);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ─── Top atmospheric fade ───────────────────────────────────── */
+.top-fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15vh;
+  background: linear-gradient(to bottom, rgba(17,17,17,0.5), transparent);
+  pointer-events: none;
+  z-index: 6;
+}
